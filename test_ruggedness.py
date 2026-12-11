@@ -9,7 +9,6 @@ def read_ruggedness_data(dataset_filepath: str, sheet: str) -> pd.DataFrame:
     Reads the ruggedness Scales 2020 excel sheet as a DataFrame.
     """
     return pd.read_excel(dataset_filepath, sheet_name=sheet, header=1)
-    
 
 
 def missing_values(df: pd.DataFrame) -> int:
@@ -25,7 +24,7 @@ def missing_values(df: pd.DataFrame) -> int:
 
 def check_rows(df: pd.DataFrame) -> int:
     """
-    Takes in a DataFrame df of the ruggedness file and 
+    Takes in a DataFrame df of the ruggedness file and
     returns any rows that have a 0 value in both the RoadTRI_Min
     and RoadTRI_Count columns.
     """

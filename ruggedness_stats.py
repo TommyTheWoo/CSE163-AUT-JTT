@@ -27,7 +27,7 @@ def area_tri_stats(df: pd.DataFrame, state_col: str,
                    area_TRI: str) -> pd.DataFrame:
     """
     Returns the statistics of the Area_TRI_Mean column.
-    States are sorted by mean in descending order.  
+    States are sorted by mean in descending order.
     """
     area_tri_desc = (df.groupby(state_col)[area_TRI].describe())
     area_stats = area_tri_desc.sort_values(by='mean', ascending=False)
@@ -37,7 +37,7 @@ def area_tri_stats(df: pd.DataFrame, state_col: str,
 def state_road_tri_plot(stats: pd.DataFrame, state_col: str,
                         stat_col: str) -> None:
     """
-    Takes in a DataFrame of the statistical summary of the mean 
+    Takes in a DataFrame of the statistical summary of the mean
     road TRI, a state column and a statistical category column,
     then creates a scatter plot that shows all U.S. states
     ranked by mean road TRI.
@@ -56,7 +56,7 @@ def state_road_tri_plot(stats: pd.DataFrame, state_col: str,
 def state_area_tri_plot(stats: pd.DataFrame, state_col: str,
                         stat_col: str) -> None:
     """
-    Takes in a DataFrame of the statistical summary of the mean 
+    Takes in a DataFrame of the statistical summary of the mean
     area TRI, a state column and a statistical category column,
     then creates a scatter plot that shows all U.S. states
     ranked by mean area TRI.
