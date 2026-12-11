@@ -6,6 +6,8 @@ transit (Q2) against EV share of registrations.
 import pandas as pd
 from scipy.stats import kruskal, spearmanr
 
+from statsmodels.stats.multitest import multipletests
+
 import registration_terrain_combined as rt
 import registration_transit_combined as rtc
 import ruggedness_stats as rs
@@ -49,6 +51,9 @@ def transit_tests(transit: pd.DataFrame, vehicles: dict[int, pd.DataFrame],
     Returns the Spearman correlation (and p-value) between ridership per
     person and each fuel's share of registrations, for the given year.
     States without ridership data are left out.
+
+    Includes Holm-adjusted p-values across the four fuel tests,
+    while retaining the original unadjusted p-values.
     """
     merged = rtc.state_merged(transit, vehicles, year)
     merged['per_person'] = merged[year] / merged['State'].map(population)
@@ -59,7 +64,11 @@ def transit_tests(transit: pd.DataFrame, vehicles: dict[int, pd.DataFrame],
         rho, p_value = spearmanr(merged['per_person'], merged[fuel] / total)
         rows[fuel] = {'spearman_rho': rho, 'p_value': p_value,
                       'n_states': len(merged)}
-    return pd.DataFrame(rows).T
+    results = pd.DataFrame(rows).T
+    results['p_value_holm'] = multipletests(
+        results['p_value'], method='holm'
+    )[1]
+    return results
 
 
 def main() -> None:
@@ -68,9 +77,33 @@ def main() -> None:
         'Ruggedness Scales 2020 Data')
     vehicles = vrd.main()
     merged = rt.merge_data(terrain, vehicles, YEAR)
+    results = {}
+    p_values = []
+
     for fuel in FUELS:
-        print(fuel, terrain_tests(merged, fuel))
-    print(transit_tests(td.main(), vehicles, YEAR, state_population(terrain)))
+        results[fuel] = terrain_tests(merged, fuel)
+        p_values.append(results[fuel]['spearman_p'])
+        p_values.append(results[fuel]['kruskal_p'])
+
+    adjusted = multipletests(p_values, method='holm')[1]
+
+    for i, fuel in enumerate(FUELS):
+        results[fuel]['spearman_p_holm'] = adjusted[2 * i]
+        results[fuel]['kruskal_p_holm'] = adjusted[2 * i + 1]
+
+    print(f'Q1: Terrain and registration shares, {YEAR}')
+    print('Holm correction across eight terrain tests.')
+    terrain_table = pd.DataFrame(results).T
+    print(terrain_table.to_string(
+        float_format=lambda value: f'{value:.4f}'
+    ))
+
+    print()
+    print(f'Q2: Transit ridership per person, {YEAR}')
+    print('Holm correction across four transit tests.')
+    print(transit_tests(
+        td.main(), vehicles, YEAR, state_population(terrain)
+    ))
 
 
 if __name__ == '__main__':

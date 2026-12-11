@@ -37,7 +37,9 @@ def area_tri_stats(df: pd.DataFrame, state_col: str,
 def state_road_tri_plot(stats: pd.DataFrame, state_col: str,
                         stat_col: str) -> None:
     """
-    Creates a scatter plot that shows all U.S. states
+    Takes in a DataFrame of the statistical summary of the mean 
+    road TRI, a state column and a statistical category column,
+    then creates a scatter plot that shows all U.S. states
     ranked by mean road TRI.
     """
     stats = stats.reset_index()
@@ -54,7 +56,9 @@ def state_road_tri_plot(stats: pd.DataFrame, state_col: str,
 def state_area_tri_plot(stats: pd.DataFrame, state_col: str,
                         stat_col: str) -> None:
     """
-    Creates a scatter plot that shows all U.S. states
+    Takes in a DataFrame of the statistical summary of the mean 
+    area TRI, a state column and a statistical category column,
+    then creates a scatter plot that shows all U.S. states
     ranked by mean area TRI.
     """
 
