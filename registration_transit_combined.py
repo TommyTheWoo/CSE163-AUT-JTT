@@ -5,6 +5,8 @@ and vehicle registration by fuel type.
 
 import pandas as pd
 import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
 import seaborn as sns
 import transit_data as td
 import vehicle_registration_data as vrd
@@ -100,6 +102,27 @@ def correlations(data, data2, year):
         results[fuel] = round(share.corr(df[year]), 3)
     return pd.Series(results, name=f'Pearson r, {year}')
 
+def correlation_pvalues(data, data2, year):
+    '''
+    Tests H0: no correlation between fuel-type share and ridership,
+    using the Fisher z-transform (z-test) and, for comparison,
+    the t-based p-value from scipy's pearsonr.
+    '''
+    df = state_merged(data, data2, year)
+    fuels = ['EV', 'PHEV', 'HEV', 'Gasoline']
+    total = df[fuels].sum(axis=1)
+    rows = {}
+    for fuel in fuels:
+        pair = pd.concat([df[fuel] / total, df[year]], axis=1).dropna()
+        x, y = pair.iloc[:, 0], pair.iloc[:, 1]
+        n = len(pair)
+        r, p_t = stats.pearsonr(x, y)
+        z = np.arctanh(r) * np.sqrt(n - 3)
+        p_z = 2 * stats.norm.sf(abs(z))
+        rows[fuel] = {'n': n, 'r': round(r, 3), 'z': round(z, 3),
+                      'p_z': p_z, 'p_t': p_t}
+    return pd.DataFrame(rows).T
+
 
 def main():
     transit_data = td.main()
@@ -111,6 +134,8 @@ def main():
     plot_reg_transit(transit_data, vehicle_data, 2020)
     plot_corr_over_time(transit_data, vehicle_data,)
     print(correlations(transit_data, vehicle_data, 2020))
+    for year in range(2016, 2020):
+        print(correlation_pvalues(transit_data, vehicle_data, year))
 
 
 if __name__ == '__main__':
