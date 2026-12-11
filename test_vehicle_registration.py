@@ -23,7 +23,7 @@ def main():
         13500.0
     assert test_statistics(data, 2025).loc['max', 'PHEV'] == \
         490900.0
-    print('All tests passed?!')
+    print('All tests passed!')
 
 
 if __name__ == '__main__':
