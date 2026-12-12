@@ -24,7 +24,7 @@ pip install -r requirements.txt
 Datasets are included in this repository.
 
 | File | Source | Used for |
-|---|---|---|F
+|---|---|---|
 | `(read)ruggedness-scales-2020-tracts.xlsx` | USDA ERS, https://www.ers.usda.gov/data-products/area-and-road-ruggedness-scales | Area and road Terrain Ruggedness Index by census tract 
 | `vehicle_registration_data.py` | Converted from html. DOE AFDC, https://afdc.energy.gov/vehicle-registration | Light-duty vehicle registrations by state and fuel type, 2016-2025 |
 | `September 2026 Complete Monthly Ridership (with adjustments and estimates)_261102.xlsx` | National Transit Database, https://www.transit.dot.gov/ntd | Public transit ridership (unlinked passenger trips) by agency |
