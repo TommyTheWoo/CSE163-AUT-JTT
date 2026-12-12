@@ -4,6 +4,7 @@ Tests the ruggedness_stats.py file.
 import pandas as pd
 import ruggedness_stats as rs
 
+
 def missing_values(df: pd.DataFrame) -> int:
     """
     Takes in a DataFrame df, returns
