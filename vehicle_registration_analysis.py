@@ -1,5 +1,6 @@
 """
-Analysis of the light-duty vehicle registration data.
+Analysis of the light-duty vehicle registration data,
+including statistical testing.
 """
 
 import pandas as pd
