@@ -1,4 +1,3 @@
-
 """
 Analyzes the relationship between terrain ruggedness
 and vehicle registration by fuel type.

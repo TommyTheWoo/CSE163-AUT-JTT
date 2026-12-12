@@ -1,3 +1,8 @@
+"""
+This file computes the statistics of the ruggedness dataset,
+and creates plots that summurize the results.
+"""
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
