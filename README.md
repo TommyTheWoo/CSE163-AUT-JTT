@@ -15,7 +15,7 @@ Install the required libraries from the repository root:
 pip install -r requirements.txt
 ```
 
-(`pandas numpy scipy matplotlib seaborn requests lxml openpyxl`.)
+(`pandas numpy scipy matplotlib seaborn requests lxml openpyxl statsmodels`.)
 `openpyxl` reads the `.xlsx` data files and `lxml` is required by
 `pandas.read_html`.
 
