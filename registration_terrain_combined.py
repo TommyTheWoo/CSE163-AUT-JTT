@@ -134,11 +134,6 @@ def main():
         fontweight='bold'
     )
 
-    plt.tight_layout()
-    #plt.savefig('terrain_vehicle_combined.png',
-                #dpi=300, bbox_inches='tight')
-    #plt.show()
-
 
 if __name__ == '__main__':
     main()
