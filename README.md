@@ -46,7 +46,7 @@ Datasets are included in this repository.
 | `vehicle_registration_analysis.py` | Checks the registration data for missing values, plots national registrations by fuel type over time (`totals_by_year.png`) and one state's fuel distribution (`washington_registered_vehicle_types.png`), and prints the growth-rate regressions of log registrations on year (Q3). |
 | `registration_transit_combined.py` | Joins ridership and registrations by state and prints the correlations between fuel-type share and ridership; saves `transit_registration_regression.png` and `corr_over_time.png`. |
 | `registration_terrain_combined.py` | Computes population-weighted Area TRI per state, joins it with registrations, and saves `terrain_vehicle_combined.png`. |
-| `statistical_tests.py` | Runs the hypothesis tests: Spearman correlation and Kruskal-Wallis for terrain (Q1) and Spearman correlation for ridership per person (Q2). |
+| `statistical_tests.py` | Runs the hypothesis tests: Spearman correlation and Kruskal-Wallis for terrain (Q1) |
 
 **Tests**
 

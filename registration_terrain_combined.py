@@ -99,7 +99,7 @@ def plot_tri_fuel(data, fuel_type, ax):
     ax.set_xlabel('Population-weighted Area TRI')
     ax.set_ylabel('Registration share (%)')
     ax.set_title(f'{fuel_type} vehicles')
-    
+ 
 
 def main():
     # Read original datasets
