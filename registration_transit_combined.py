@@ -102,6 +102,7 @@ def correlations(data, data2, year):
         results[fuel] = round(share.corr(df[year]), 3)
     return pd.Series(results, name=f'Pearson r, {year}')
 
+
 def correlation_pvalues(data, data2, year):
     '''
     Tests H0: no correlation between fuel-type share and ridership,
