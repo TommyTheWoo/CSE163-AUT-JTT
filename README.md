@@ -24,7 +24,7 @@ pip install -r requirements.txt
 Datasets are included in this repository.
 
 | File | Source | Used for |
-|---|---|---|
+|---|---|---|F
 | `(read)ruggedness-scales-2020-tracts.xlsx` | USDA ERS, https://www.ers.usda.gov/data-products/area-and-road-ruggedness-scales | Area and road Terrain Ruggedness Index by census tract 
 | `vehicle_registration_data.py` | Converted from html. DOE AFDC, https://afdc.energy.gov/vehicle-registration | Light-duty vehicle registrations by state and fuel type, 2016-2025 |
 | `September 2026 Complete Monthly Ridership (with adjustments and estimates)_261102.xlsx` | National Transit Database, https://www.transit.dot.gov/ntd | Public transit ridership (unlinked passenger trips) by agency |
@@ -32,23 +32,22 @@ Datasets are included in this repository.
 
 ## 3. Files
 
-**Data processing modules**
+**Data processing and analysis modules**
 
 | File | Description |
 |---|---|
 | `ruggedness_stats.py` | Reads the tract-level terrain data, computes TRI summary statistics by state, and saves `area_summary.csv`, `road_summary.csv`, `scatter_plot_area_TRI.png`, and `scatter_plot_road_TRI.png`. |
-| `vehicle_registration_data.py` | Downloads and parses the AFDC registration table for each year 2016-2025 and returns a dictionary of tables (State, EV, PHEV, HEV, Gasoline) keyed by year. |
+| `registration_terrain_combined.py` | Computes population-weighted Area TRI per state, joins it with registrations, and saves `terrain_vehicle_combined.png`. |
 | `transit_data.py` | Loads the NTD ridership workbook, attaches each agency's headquarters state, totals yearly ridership by state for 2016-2025, prints the EDA numbers, and saves the plots `transit_ridership_by_year.png` and `top_states.png`. |
 
 
-**Analysis modules**
+**Statistical testing modules**
 
 | File | Description |
 |---|---|
-| `statistical_tests.py` | Runs the hypothesis tests: Spearman correlation and Kruskal-Wallis for terrain (Q1) |
-| `registration_terrain_combined.py` | Computes population-weighted Area TRI per state, joins it with registrations, and saves `terrain_vehicle_combined.png`. |
-| `registration_transit_combined.py` | Joins ridership and registrations by state and prints the correlations between fuel-type share and ridership; saves `transit_registration_regression.png` and `corr_over_time.png`. |
-| `vehicle_registration_analysis.py` | Checks the registration data for missing values, plots national registrations by fuel type over time (`totals_by_year.png`) and one state's fuel distribution (`washington_registered_vehicle_types.png`), and prints the growth-rate regressions of log registrations on year (Q3). |
+| `statistical_tests.py` | Runs the hypothesis tests: Spearman correlation and Kruskal-Wallis for terrain (RQ1) |
+| `registration_transit_combined.py` | Joins ridership and registrations by state and prints the correlations between fuel-type share and ridership; saves `transit_registration_regression.png` and `corr_over_time.png`. (RQ2) |
+| `vehicle_registration_analysis.py` | Checks the registration data for missing values, plots national registrations by fuel type over time (`totals_by_year.png`) and one state's fuel distribution (`washington_registered_vehicle_types.png`), and prints the growth-rate regressions of log registrations on year (RQ3). |
 
 **Tests**
 
